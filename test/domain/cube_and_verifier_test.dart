@@ -259,5 +259,36 @@ void main() {
       );
       expect(res.isSolved, isTrue);
     });
+
+    test('Twisted UFR corner picks MJ / JM (2 setup moves) over JC / MC (3 setup moves)', () {
+      for (final (applySeq, expectedMemo) in const [
+        (['J', 'M'], ['M', 'J']),
+        (['M', 'J'], ['J', 'M']),
+      ]) {
+        final cube = CubeState.solved();
+        for (final l in applySeq) {
+          final s = Speffz.corner(l);
+          if (s.canonicalSetup.isNotEmpty) {
+            CubeMoves.applySequence(cube, s.canonicalSetup);
+          }
+          CubeMoves.applySequence(cube, OldPochmannAlgs.cornerSwap);
+          if (s.canonicalUndo.isNotEmpty) {
+            CubeMoves.applySequence(cube, s.canonicalUndo);
+          }
+        }
+
+        final ref = BldVerifier.traceReferenceMemo(cube);
+        expect(ref.cornerLetters, equals(expectedMemo));
+
+        final res = BldVerifier.verifyMemo(
+          scrambled: cube,
+          edgeLetters: const [],
+          cornerLetters: ref.cornerLetters,
+          hasParity: false,
+          scope: TracingScope.cornersOnly,
+        );
+        expect(res.isSolved, isTrue, reason: res.diagnosticsPl.join('; '));
+      }
+    });
   });
 }

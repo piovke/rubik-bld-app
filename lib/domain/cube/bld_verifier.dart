@@ -362,7 +362,32 @@ class BldVerifier {
       if (isFlippedOrTwisted) {
         visitedPieces.add(startPieceId);
         inPlaceOriented.add(candidate.pieceLetters.join('/'));
-        final cyc = [candidate.letter, targetOfCandidate];
+        var bestStart = candidate.letter;
+        var bestTarget = targetOfCandidate;
+        var bestCost = (999, 999, 999, 999, 'Z');
+        for (final l in candidate.pieceLetters) {
+          final s = Speffz.byType(type, l);
+          final t = Speffz.targetLetterAt(cube, s);
+          final tSlot = Speffz.byType(type, t);
+          final (m1, w1) = _setupMoveCost(s);
+          final (m2, w2) = _setupMoveCost(tSlot);
+          final cost = (m1 + m2, w1 + w2, m1, w1, l);
+          final isBetter = cost.$1 != bestCost.$1
+              ? cost.$1 < bestCost.$1
+              : cost.$2 != bestCost.$2
+                  ? cost.$2 < bestCost.$2
+                  : cost.$3 != bestCost.$3
+                      ? cost.$3 < bestCost.$3
+                      : cost.$4 != bestCost.$4
+                          ? cost.$4 < bestCost.$4
+                          : cost.$5.compareTo(bestCost.$5) < 0;
+          if (isBetter) {
+            bestCost = cost;
+            bestStart = l;
+            bestTarget = t;
+          }
+        }
+        final cyc = [bestStart, bestTarget];
         letters.addAll(cyc);
         cycles.add(ReferenceCycle(
           letters: cyc,
