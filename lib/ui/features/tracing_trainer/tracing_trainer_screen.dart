@@ -28,7 +28,6 @@ class _TracingTrainerScreenState extends State<TracingTrainerScreen> {
   late SpecialCaseFilter _filter;
   late bool _showBudgetCounter;
   late bool _enableVisitedMarkers;
-  late bool _showDictHints;
 
   late GeneratedScramble _current;
   final List<String> _edgeInput = [];
@@ -58,7 +57,6 @@ class _TracingTrainerScreenState extends State<TracingTrainerScreen> {
     );
     _showBudgetCounter = s.showBudgetCounterDefault;
     _enableVisitedMarkers = s.tracingFingerMarkers;
-    _showDictHints = s.tracingDictHints;
   }
 
   Future<void> _openSettings() async {
@@ -138,16 +136,6 @@ class _TracingTrainerScreenState extends State<TracingTrainerScreen> {
     setState(() => _result = res);
   }
 
-  String _pairHints(List<String> letters) {
-    final parts = <String>[];
-    for (var i = 0; i + 1 < letters.length; i += 2) {
-      final pair = '${letters[i]}${letters[i + 1]}';
-      final w = widget.deps.letterPairRepository.wordFor(pair);
-      if (w != null) parts.add('$pair: $w');
-    }
-    return parts.join(' · ');
-  }
-
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
@@ -179,7 +167,6 @@ class _TracingTrainerScreenState extends State<TracingTrainerScreen> {
                         visitedPieceIds: _enableVisitedMarkers
                             ? _visitedPieceIds
                             : const {},
-                        showBufferMarkers: _enableVisitedMarkers,
                         dimPieceType: _scope == TracingScope.cornersOnly
                             ? PieceType.edge
                             : _scope == TracingScope.edgesOnly
@@ -271,7 +258,6 @@ class _TracingTrainerScreenState extends State<TracingTrainerScreen> {
                     ),
                     letters: _edgeInput,
                     isActive: _activeField == PieceType.edge,
-                    dictHints: _showDictHints ? _pairHints(_edgeInput) : '',
                     onTap: () => setState(() => _activeField = PieceType.edge),
                   ),
                 if (_scope == TracingScope.full) ...[
@@ -322,7 +308,6 @@ class _TracingTrainerScreenState extends State<TracingTrainerScreen> {
                     ),
                     letters: _cornerInput,
                     isActive: _activeField == PieceType.corner,
-                    dictHints: _showDictHints ? _pairHints(_cornerInput) : '',
                     onTap: () =>
                         setState(() => _activeField = PieceType.corner),
                   ),
@@ -342,7 +327,6 @@ class _TracingTrainerScreenState extends State<TracingTrainerScreen> {
                                 visitedPieceIds: _enableVisitedMarkers
                                     ? _visitedPieceIds
                                     : const {},
-                                showBufferMarkers: _enableVisitedMarkers,
                                 dimPieceType: _scope == TracingScope.cornersOnly
                                     ? PieceType.edge
                                     : _scope == TracingScope.edgesOnly
@@ -509,14 +493,12 @@ class _MemoInputBox extends StatelessWidget {
     required this.title,
     required this.letters,
     required this.isActive,
-    required this.dictHints,
     required this.onTap,
   });
 
   final String title;
   final List<String> letters;
   final bool isActive;
-  final String dictHints;
   final VoidCallback onTap;
 
   @override
@@ -580,15 +562,6 @@ class _MemoInputBox extends StatelessWidget {
                     letterSpacing: 1.1,
                   ),
             ),
-            if (dictHints.isNotEmpty)
-              Text(
-                dictHints,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                      color: scheme.onSurfaceVariant,
-                    ),
-              ),
           ],
         ),
       ),

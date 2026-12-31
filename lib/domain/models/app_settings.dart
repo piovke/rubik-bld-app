@@ -25,7 +25,6 @@ class AppSettings {
     this.showBudgetCounterDefault = true,
     this.tracingFingerMarkers = true,
     this.showParityWarningDefault = true,
-    this.tracingDictHints = false,
     // Module 5: Mental BLD
     this.mentalScope = 'full',
   });
@@ -47,7 +46,6 @@ class AppSettings {
   final bool showBudgetCounterDefault;
   final bool tracingFingerMarkers;
   final bool showParityWarningDefault;
-  final bool tracingDictHints;
 
   final String mentalScope;
 
@@ -66,7 +64,6 @@ class AppSettings {
     bool? showBudgetCounterDefault,
     bool? tracingFingerMarkers,
     bool? showParityWarningDefault,
-    bool? tracingDictHints,
     String? mentalScope,
   }) =>
       AppSettings(
@@ -86,7 +83,6 @@ class AppSettings {
         tracingFingerMarkers: tracingFingerMarkers ?? this.tracingFingerMarkers,
         showParityWarningDefault:
             showParityWarningDefault ?? this.showParityWarningDefault,
-        tracingDictHints: tracingDictHints ?? this.tracingDictHints,
         mentalScope: mentalScope ?? this.mentalScope,
       );
 
@@ -105,7 +101,6 @@ class AppSettings {
         'showBudgetCounterDefault': showBudgetCounterDefault,
         'tracingFingerMarkers': tracingFingerMarkers,
         'showParityWarningDefault': showParityWarningDefault,
-        'tracingDictHints': tracingDictHints,
         'mentalScope': mentalScope,
       };
 
@@ -132,7 +127,6 @@ class AppSettings {
       tracingFingerMarkers: json['tracingFingerMarkers'] as bool? ?? true,
       showParityWarningDefault:
           json['showParityWarningDefault'] as bool? ?? true,
-      tracingDictHints: json['tracingDictHints'] as bool? ?? false,
       mentalScope: json['mentalScope'] as String? ?? 'full',
     );
   }

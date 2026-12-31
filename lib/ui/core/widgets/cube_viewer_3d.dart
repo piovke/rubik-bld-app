@@ -45,7 +45,6 @@ class CubeViewer3D extends StatefulWidget {
     this.secondaryHighlightedKeys = const {},
     this.stickerBadges = const {},
     this.visitedPieceIds = const {},
-    this.showBufferMarkers = false,
     this.showSpeffzFor,
     this.dimPieceType,
     this.showQuickButtons = true,
@@ -59,7 +58,6 @@ class CubeViewer3D extends StatefulWidget {
   final Set<StickerKey> secondaryHighlightedKeys;
   final Map<StickerKey, String> stickerBadges;
   final Set<String> visitedPieceIds;
-  final bool showBufferMarkers;
   final PieceType? showSpeffzFor;
   final PieceType? dimPieceType;
   final bool showQuickButtons;
@@ -218,7 +216,6 @@ class _CubeViewer3DState extends State<CubeViewer3D> {
                     secondaryHighlightedKeys: widget.secondaryHighlightedKeys,
                     stickerBadges: widget.stickerBadges,
                     visitedPieceIds: widget.visitedPieceIds,
-                    showBufferMarkers: widget.showBufferMarkers,
                     showSpeffzFor: widget.showSpeffzFor,
                     dimPieceType: widget.dimPieceType,
                     onProjected: (list) => _lastProjected = list,
@@ -300,7 +297,6 @@ class _Cube3DPainter extends CustomPainter {
     required this.secondaryHighlightedKeys,
     required this.stickerBadges,
     required this.visitedPieceIds,
-    required this.showBufferMarkers,
     required this.showSpeffzFor,
     required this.dimPieceType,
     required this.onProjected,
@@ -313,7 +309,6 @@ class _Cube3DPainter extends CustomPainter {
   final Set<StickerKey> secondaryHighlightedKeys;
   final Map<StickerKey, String> stickerBadges;
   final Set<String> visitedPieceIds;
-  final bool showBufferMarkers;
   final PieceType? showSpeffzFor;
   final PieceType? dimPieceType;
   final ValueChanged<List<_ProjectedSticker>> onProjected;
@@ -557,29 +552,6 @@ class _Cube3DPainter extends CustomPainter {
           scaleBase * 0.085 * perspScale,
           Paint()..color = const Color(0xFF38BDF8),
         );
-      } else if (showBufferMarkers &&
-          speffz != null &&
-          speffz.isBuffer &&
-          !isVisited &&
-          !isPrimary &&
-          letterOverlay == null) {
-        final r = scaleBase * 0.13 * perspScale;
-        canvas.drawCircle(
-          s.center,
-          r,
-          Paint()
-            ..color = const Color(0xFF0F172A).withValues(alpha: 0.85)
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = 3.6,
-        );
-        canvas.drawCircle(
-          s.center,
-          r,
-          Paint()
-            ..color = const Color(0xFFF59E0B)
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = 2.0,
-        );
       }
 
       if (letterOverlay != null && s.normalZ >= 0.16) {
@@ -617,7 +589,6 @@ class _Cube3DPainter extends CustomPainter {
       oldDelegate.secondaryHighlightedKeys != secondaryHighlightedKeys ||
       oldDelegate.stickerBadges != stickerBadges ||
       oldDelegate.visitedPieceIds != visitedPieceIds ||
-      oldDelegate.showBufferMarkers != showBufferMarkers ||
       oldDelegate.showSpeffzFor != showSpeffzFor ||
       oldDelegate.dimPieceType != dimPieceType;
 }

@@ -224,20 +224,6 @@ class ModuleSettingsSheets {
               setSheetState(() {});
             },
           ),
-          SwitchListTile(
-            dense: true,
-            contentPadding: EdgeInsets.zero,
-            title: Text(AppStrings.t(
-              'Letter-pair dictionary hints',
-              'Podpowiedzi słownika par',
-            )),
-            value: s.tracingDictHints,
-            onChanged: (v) async {
-              await deps.settingsRepository
-                  .update((c) => c.copyWith(tracingDictHints: v));
-              setSheetState(() {});
-            },
-          ),
         ];
       },
     );

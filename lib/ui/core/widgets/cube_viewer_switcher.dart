@@ -17,7 +17,6 @@ class CubeViewerSwitcher extends StatelessWidget {
     this.secondaryHighlightedKeys = const {},
     this.stickerBadges = const {},
     this.visitedPieceIds = const {},
-    this.showBufferMarkers = false,
     this.showSpeffzFor,
     this.dimPieceType,
     this.onStickerTap,
@@ -33,7 +32,6 @@ class CubeViewerSwitcher extends StatelessWidget {
   final Set<StickerKey> secondaryHighlightedKeys;
   final Map<StickerKey, String> stickerBadges;
   final Set<String> visitedPieceIds;
-  final bool showBufferMarkers;
   final PieceType? showSpeffzFor;
   final PieceType? dimPieceType;
   final ValueChanged<StickerKey>? onStickerTap;
@@ -58,7 +56,6 @@ class CubeViewerSwitcher extends StatelessWidget {
           secondaryHighlightedKeys: secondaryHighlightedKeys,
           stickerBadges: stickerBadges,
           visitedPieceIds: visitedPieceIds,
-          showBufferMarkers: showBufferMarkers,
           showSpeffzFor: showSpeffzFor,
           dimPieceType: dimPieceType,
           onStickerTap: onStickerTap,
